@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+
+  postgres:
+    image: postgres:15
+    container_name: saas-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+      POSTGRES_DB: saas_db
+    ports:
+      - "5433:5432"
+
+  backend:
+    build: ./backend
+    container_name: saas-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    depends_on:
+      - postgres
+
+
+  frontend:
+    build: ./frontend
+    container_name: saas-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
